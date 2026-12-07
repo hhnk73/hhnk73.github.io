@@ -3,9 +3,17 @@ const english = document.getElementById('english');
 const russian = document.getElementById('russian');
 const saveButton = document.querySelector('.save');
 
-const resumeFiles = {
-    en: 'ALEXEY_SHMELEV.pdf',
-    ru: 'ALEXEY_SHMELEV_RU.pdf'
+const resumes = {
+    en: {
+        path: 'assets/ALEXEY_SHMELEV.pdf?v=5',
+        filename: 'ALEXEY_SHMELEV.pdf',
+        label: 'Save'
+    },
+    ru: {
+        path: 'assets/ALEXEY_SHMELEV_RU.pdf?v=5',
+        filename: 'АЛЕКСЕЙ_ШМЕЛЕВ.pdf',
+        label: 'Скачать'
+    }
 };
 
 function setLanguage(value) {
@@ -23,9 +31,9 @@ function setLanguage(value) {
         );
     });
 
-    saveButton.href = `assets/${resumeFiles[lang]}?v=4`;
-    saveButton.download = resumeFiles[lang];
-    saveButton.textContent = lang === 'ru' ? 'Скачать' : 'Save';
+    saveButton.href = resumes[lang].path;
+    saveButton.download = resumes[lang].filename;
+    saveButton.textContent = resumes[lang].label;
 
     try {
         localStorage.setItem('resume-language', lang);
